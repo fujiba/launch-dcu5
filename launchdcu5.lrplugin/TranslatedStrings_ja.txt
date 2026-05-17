@@ -1,0 +1,3 @@
+
+"$$$/DCU5Open/ExportMenuTitle=Digital Camera Utility 5で編集"
+"$$$/DCU5Open/PluginName=Launch DCU5"
