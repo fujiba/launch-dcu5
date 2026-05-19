@@ -31,6 +31,19 @@ git clone https://github.com/fujiba/launch-dcu5.git
 
 Lightroom上のライブラリモジュールなどで画像を選択した状態で、メニューの「ファイル」 > 「プラグインエクストラ」にある **Launch DCU5** を選択すると、DCU5が立ち上がり対象の画像が開きます。
 
+### Windowsユーザー向け
+
+初回起動時、もしくはDCU5のインストール場所を変更した場合は、プラグインの設定でDCU5の実行ファイルのパスを設定してください。
+
+1. プラグインマネージャを開く
+1. **Launch DCU5** プラグインを選択
+1. 「DCU5 Executable Path」にDCU5の実行ファイルのパスを入力（または「Browse...」で選択）
+   ![Plugin Manager](images/plugin-manager.png)
+
+## macOSユーザー向け
+
+macOSではアプリケーションのバンドルID（`com.pentax.Digital-Camera-Utility-5`）を使ってDCU5を起動するため、設定は不要です。
+
 ## トラブルシューティング
 
 プラグインが動作しない場合は、プラグインマネージャーでプラグインが「有効」になっているか確認してください。
