@@ -22,14 +22,21 @@ LrTasks.startAsyncTask(function()
 		end
 	end
 
-	if args ~= "" then
-		local cmd = "open -b " .. PluginData.dcu5BundleId .. args
-		logger:trace("execute: " .. cmd)
-		local rc = LrTasks.execute(cmd)
-		logger:trace("execute rc: " .. tostring(rc))
+	local cmd
+	if WIN_ENV then
+		local LrPrefs = import("LrPrefs")
+		local prefs = LrPrefs.prefsForPlugin()
+		local exePath = prefs.dcu5WinPath or PluginData.dcu5WinPath
+		cmd = 'start "" "' .. exePath .. '"' .. args
 	else
-		logger:trace("No photos selected, launching app without images.")
-		local cmd = "open -b " .. PluginData.dcu5BundleId
-		local rc = LrTasks.execute(cmd)
+		cmd = "open -b " .. PluginData.dcu5BundleId .. args
 	end
+
+	if args == "" then
+		logger:trace("No photos selected, launching app without images.")
+	end
+
+	logger:trace("execute: " .. cmd)
+	local rc = LrTasks.execute(cmd)
+	logger:trace("execute rc: " .. tostring(rc))
 end)
