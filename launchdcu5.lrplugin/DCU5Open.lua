@@ -26,7 +26,7 @@ LrTasks.startAsyncTask(function()
 	if WIN_ENV then
 		local LrPrefs = import("LrPrefs")
 		local prefs = LrPrefs.prefsForPlugin()
-		local exePath = prefs.dcu5WinPath or PluginData.dcu5WinPath or "C:\\Program Files\\PENTAX\\Digital Camera Utility 5\\DigitalCameraUtility5.exe"
+		local exePath = prefs.dcu5WinPath or PluginData.dcu5WinPath
 		cmd = 'start "" "' .. exePath .. '"' .. args
 	else
 		cmd = "open -b " .. PluginData.dcu5BundleId .. args

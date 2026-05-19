@@ -1,5 +1,6 @@
 -- DCU5 Plugin Manager Settings
 -- Configurable DCU5 executable path for Windows
+require 'PluginData'
 local LrView = import 'LrView'
 local LrPrefs = import 'LrPrefs'
 local LrDialogs = import 'LrDialogs'
@@ -13,16 +14,16 @@ return {
 		if WIN_ENV then
 			-- Windows: allow user to configure DCU5 exe path
 			if not prefs.dcu5WinPath then
-				prefs.dcu5WinPath = "C:\\Program Files\\PENTAX\\Digital Camera Utility 5\\DigitalCameraUtility5.exe"
+				prefs.dcu5WinPath = PluginData.dcu5WinPath
 			end
 
 			return {
 				{
-					title = "DCU5 Settings (Windows)",
+					title = LOC "$$$/DCU5/Settings/WindowsTitle=DCU5 Settings (Windows)",
 					bind_to_object = prefs,
 					f:row {
 						f:static_text {
-							title = "DCU5 Executable Path:",
+							title = LOC "$$$/DCU5/Settings/DCU5ExecutablePath=DCU5 Executable Path:",
 							alignment = 'right',
 							width = LrView.share('label_width'),
 						},
@@ -32,11 +33,11 @@ return {
 							width_in_chars = 40,
 						},
 						f:push_button {
-							title = "Browse...",
+							title = LOC "$$$/DCU5/Settings/BrowseButton=Browse...",
 							action = function()
 								LrTasks.startAsyncTask(function()
 									local result = LrDialogs.runOpenPanel({
-										title = "Select Digital Camera Utility 5 Executable",
+										title = LOC "$$$/DCU5/Settings/SelectDCU5=Select Digital Camera Utility 5 Executable",
 										canChooseFiles = true,
 										canChooseDirectories = false,
 										allowsMultipleSelection = false,
@@ -55,10 +56,10 @@ return {
 			-- macOS: uses bundle ID, no configuration needed
 			return {
 				{
-					title = "DCU5 Settings (macOS)",
+					title = LOC "$$$/DCU5/Settings/MacTitle=DCU5 Settings (macOS)",
 					f:row {
 						f:static_text {
-							title = "macOS uses the application bundle ID (com.pentax.Digital-Camera-Utility-5) to launch. No configuration needed.",
+							title = LOC "$$$/DCU5/Settings/MacInfo=macOS uses the application bundle ID (com.pentax.Digital-Camera-Utility-5) to launch. No configuration needed.",
 						},
 					},
 				},

@@ -1,3 +1,9 @@
 
 "$$$/DCU5Open/ExportMenuTitle=Digital Camera Utility 5で編集"
 "$$$/DCU5Open/PluginName=Launch DCU5"
+"$$$/DCU5/Settings/WindowsTitle=DCU5設定 (Windows)"
+"$$$/DCU5/Settings/DCU5ExecutablePath=DCU5実行ファイルパス:"
+"$$$/DCU5/Settings/MacTitle=DCU5設定 (macOS)"
+"$$$/DCU5/Settings/MacInfo=macOSはアプリケーションバンドルID (com.pentax.Digital-Camera-Utility-5) を使用してDCU5を起動します。設定は不要です。"
+"$$$/DCU5/Settings/BrowseButton=参照..."
+"$$$/DCU5/Settings/SelectDCU5=Digital Camera Utility 5の実行ファイルを選択してください"
